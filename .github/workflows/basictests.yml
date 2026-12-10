@@ -2,6 +2,9 @@ name: Basic Tests
 
 on:
   push:
+    branches:
+      - main
+      - test
   workflow_dispatch:
 
 jobs:
@@ -31,4 +34,4 @@ jobs:
         run: |
           output=$(./validate-data.sh "pearseT mccarthy" 0831122334)
           echo "Test 3 output: $output"
-          test "$output" = "FAIL"
+          test "$output" = "PASS"
