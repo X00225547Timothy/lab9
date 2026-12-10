@@ -1,0 +1,29 @@
+501  git clone git@github.com:X00225547Timothy/lab9.git
+  502  cd lab9
+  503  nano validate-data.sh
+  504  bash validate-data.sh "pearse mccarthy" "0831122334"
+  505  bash validate-data.sh "pearse mccarthy" "08311223344"
+  506  bash validate-data.sh "pearseT mccarthy" "0831122334"
+  507  nano validate-data.sh
+  508  nano .github/workflows/basictests.yml
+  509  mkdir -p .github/workflows
+  510  nano .github/workflows/basictests.yml
+  511  cat .github/workflows/basictests.yml
+  512  git add .
+  513  git commit -m "First push"
+  514  git push origin main
+  515  git switch test
+  516  git branch test
+  517  git status
+  518  git checkout test
+  519  nano validate-data.sh
+  520  git add .
+  521  git commit - m "Changing length allowed"
+  522  git commit -m "Changing length allowed"
+  523  git push origin test
+  524  nano .github/workflows/basictests.yml
+  525  cat .github/workflows/basictests.yml
+  526  git add .
+  527  git commit -m "Fixing yaml file"
+  528  git push origin test
+  529  history>history.txt
