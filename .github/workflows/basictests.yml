@@ -1,0 +1,34 @@
+name: Basic Tests
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  lab9-basic-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Make validation script executable
+        run: chmod +x validate-data.sh
+
+      - name: Test 1 - Valid name and mobile
+        run: |
+          output=$(./validate-data.sh "pearse mccarthy" 0831122334)
+          echo "Test 1 output: $output"
+          test "$output" = "PASS"
+
+      - name: Test 2 - Invalid mobile number
+        run: |
+          output=$(./validate-data.sh "pearse mccarthy" 08311223344)
+          echo "Test 2 output: $output"
+          test "$output" = "FAIL"
+
+      - name: Test 3 - Invalid name
+        run: |
+          output=$(./validate-data.sh "pearseT mccarthy" 0831122334)
+          echo "Test 3 output: $output"
+          test "$output" = "FAIL"
